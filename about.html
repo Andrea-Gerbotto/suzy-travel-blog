@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chi siamo — Wander With Suzy</title>
+<meta name="description" content="La storia di Suzy, blogger di viaggi di Lisbona: chi è, dove è stata e come seguire le sue avventure.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,800;1,500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --crema: #FFF8F0;
+    --corallo: #FF6B6B;
+    --bosco: #2D6A4F;
+    --testo: #2b2b28;
+    --bianco: #fff;
+    --ombra: 0 10px 30px rgba(45, 106, 79, .12);
+    --serif: "Playfair Display", Georgia, serif;
+    --sans: "Lato", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --nav-h: 68px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+  body { background: var(--crema); color: var(--testo); font-family: var(--sans); line-height: 1.6; }
+  img { max-width: 100%; display: block; }
+  :focus-visible { outline: 3px solid var(--bosco); outline-offset: 3px; }
+
+  /* Navigazione */
+  nav {
+    position: fixed; inset: 0 0 auto 0; height: var(--nav-h); z-index: 2000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 clamp(16px, 5vw, 56px);
+    background: rgba(255, 248, 240, .94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(45, 106, 79, .15);
+  }
+  .logo { font-family: var(--serif); font-style: italic; font-size: 1.35rem; color: var(--bosco); text-decoration: none; white-space: nowrap; }
+  .logo span { color: var(--corallo); }
+  nav ul { display: flex; gap: clamp(14px, 3vw, 36px); list-style: none; }
+  nav ul a {
+    color: var(--bosco); text-decoration: none; font-weight: 700; font-size: .95rem; white-space: nowrap;
+    padding: 6px 0; border-bottom: 2px solid transparent; transition: border-color .2s;
+  }
+  nav ul a:hover { border-color: var(--corallo); }
+
+  nav ul a[aria-current="page"] { border-color: var(--corallo); }
+
+  .hero {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: calc(var(--nav-h) + 56px) 20px 56px;
+    background:
+      radial-gradient(circle at 15% 35%, rgba(255, 107, 107, .16), transparent 38%),
+      radial-gradient(circle at 85% 70%, rgba(45, 106, 79, .14), transparent 40%);
+  }
+  .ritratto {
+    width: clamp(180px, 40vw, 250px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover;
+    border: 7px solid var(--bianco); box-shadow: 0 0 0 4px var(--corallo), var(--ombra); background: #e8e2da;
+  }
+  h1 { font-family: var(--serif); font-weight: 800; font-size: clamp(2.6rem, 8vw, 4.5rem); line-height: 1.15; color: var(--bosco); margin-top: 26px; }
+  .hero p { font-family: var(--serif); font-style: italic; font-size: clamp(1.05rem, 2.5vw, 1.35rem); }
+  h2 { font-family: var(--serif); color: var(--bosco); font-size: clamp(1.8rem, 4.5vw, 2.6rem); line-height: 1.2; text-align: center; }
+
+  .bio { max-width: 720px; margin: 0 auto; padding: 48px 20px; font-size: 1.1rem; line-height: 1.8; }
+  .bio p + p { margin-top: 20px; }
+
+  .statistiche { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  .tessere { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 32px; list-style: none; }
+  .tessere li { background: var(--bianco); border-radius: 20px; box-shadow: var(--ombra); padding: 32px 10px; text-align: center; }
+  .numero { display: block; font-family: var(--serif); font-weight: 800; font-size: clamp(2.2rem, 4.6vw, 3.2rem); line-height: 1.1; color: var(--corallo); white-space: nowrap; font-variant-numeric: lining-nums; }
+  .voce { display: block; margin-top: 8px; font-weight: 700; color: var(--bosco); text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; }
+
+  .newsletter { max-width: 720px; margin: 0 auto 64px; padding: 0 20px; }
+  .riquadro { background: var(--bianco); border-radius: 24px; box-shadow: var(--ombra); padding: clamp(28px, 6vw, 48px) 20px; text-align: center; }
+  .riquadro > p { margin-top: 8px; }
+  form { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 24px; }
+  form[hidden] { display: none; }
+  input[type="email"] {
+    flex: 1 1 240px; max-width: 360px; min-width: 0; font: 400 1rem var(--sans); color: var(--testo);
+    padding: 14px 20px; border-radius: 40px; border: 2px solid rgba(45, 106, 79, .35); background: var(--crema);
+  }
+  button {
+    font: 700 1rem var(--sans); cursor: pointer; padding: 14px 32px; border-radius: 40px;
+    border: 0; background: var(--corallo); color: var(--bianco); transition: transform .2s, box-shadow .2s;
+  }
+  button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 107, 107, .4); }
+  .conferma:not(:empty) { margin-top: 24px; font-weight: 700; font-size: 1.2rem; color: var(--bosco); }
+  .coriandolo { position: fixed; z-index: 3000; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; pointer-events: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  footer {
+    display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
+    padding: 36px 20px 40px; background: var(--crema); border-top: 3px solid var(--bosco); color: var(--bosco);
+  }
+  .social { display: flex; gap: 16px; list-style: none; }
+  .social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--corallo); transition: background .2s, transform .2s; }
+  .social a:hover { background: rgba(255, 107, 107, .12); transform: translateY(-2px); }
+  .su { color: var(--bosco); font-size: .9rem; font-weight: 700; text-decoration: none; padding: 4px 0; }
+  .su:hover { text-decoration: underline; }
+
+  @media (max-width: 700px) {
+    .tessere { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  }
+  @media (max-width: 560px) {
+    :root { --nav-h: 96px; }
+    nav { flex-direction: column; justify-content: center; gap: 4px; }
+    input[type="email"], button { flex: 1 1 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Navigazione principale">
+  <a class="logo" href="index.html">Wander <span>With</span> Suzy</a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="about.html" aria-current="page">Chi siamo</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <img class="ritratto" src="https://picsum.photos/seed/suzy-ritratto/500/500" alt="Primo piano di Suzy (immagine segnaposto)" width="250" height="250">
+  <h1>Suzy</h1>
+  <p>Blogger di viaggi, nata sotto il sole di Lisbona</p>
+</header>
+
+<main>
+  <section class="bio" aria-label="Biografia">
+    <p>Olá, sono Suzy! Sono cresciuta a Lisbona, tra le salite di Alfama, il profumo dei pastéis de nata appena sfornati e il rumore del tram 28. Da piccola guardavo le navi scivolare sul Tago e mi chiedevo dove andassero. Qualche anno dopo ho deciso di scoprirlo: ho preparato uno zaino, ho riempito il primo taccuino e sono partita.</p>
+    <p>Oggi racconto i luoghi che mi restano nel cuore: i mercati dove si mangia in piedi, i vicoli in cui perdersi è un piacere, le albe che valgono una sveglia alle cinque. Non inseguo le liste delle cose da vedere, ma le persone, i sapori e le piccole storie. E quando torno a casa, davanti all’oceano, sto già pensando alla prossima partenza.</p>
+  </section>
+
+  <section class="statistiche" aria-labelledby="titolo-statistiche">
+    <h2 id="titolo-statistiche">Statistiche di viaggio</h2>
+    <ul class="tessere">
+      <li><span class="numero">8</span> <span class="voce">Paesi</span></li>
+      <li><span class="numero">47.000</span> <span class="voce">km</span></li>
+      <li><span class="numero">2</span> <span class="voce">anni</span></li>
+      <li><span class="numero">156</span> <span class="voce">post</span></li>
+    </ul>
+  </section>
+
+  <section class="newsletter" aria-labelledby="titolo-newsletter">
+    <div class="riquadro">
+      <h2 id="titolo-newsletter">Unisciti al viaggio</h2>
+      <p>Nuove storie e consigli di viaggio, direttamente nella tua casella di posta.</p>
+      <form id="modulo">
+        <label class="sr-only" for="email">Indirizzo e-mail</label>
+        <input type="email" id="email" name="email" placeholder="La tua e-mail" autocomplete="email" required>
+        <button type="submit">Iscriviti</button>
+      </form>
+      <p class="conferma" id="conferma" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <ul class="social" aria-label="Suzy sui social">
+    <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram (si apre in una nuova scheda)">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg>
+    </a></li>
+    <li><a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube (si apre in una nuova scheda)">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zm4 3.8v6.4l5.5-3.2z"/></svg>
+    </a></li>
+    <li><a href="https://x.com/" target="_blank" rel="noopener" aria-label="Twitter/X (si apre in una nuova scheda)">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    </a></li>
+  </ul>
+  <p>© 2025 Wander With Suzy</p>
+  <a class="su" href="#top">Torna all’inizio <span aria-hidden="true">↑</span></a>
+</footer>
+
+<script src="animazioni.js"></script>
+<script>
+  // Dimostrazione: l'indirizzo non viene inviato né salvato.
+  // Per raccogliere iscrizioni vere, collegare qui un servizio di newsletter.
+  document.getElementById("modulo").addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    // La posizione del pulsante va letta prima di nascondere il modulo.
+    const r = this.querySelector("button").getBoundingClientRect();
+    this.hidden = true;
+    const conferma = document.getElementById("conferma");
+    conferma.textContent = "🎉 Ci sei! Controlla la tua casella di posta per le avventure.";
+    festeggia(conferma, r.left + r.width / 2, r.top + r.height / 2);
+  });
+
+  function festeggia(messaggio, x, y) {
+    if (!Element.prototype.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Il messaggio appare in dissolvenza con un piccolo rimbalzo.
+    messaggio.animate([
+      { opacity: 0, transform: "scale(.85)" },
+      { opacity: 1, transform: "scale(1.06)", offset: .6 },
+      { transform: "scale(.98)", offset: .8 },
+      { opacity: 1, transform: "scale(1)" }
+    ], { duration: 600, easing: "ease-out" });
+
+    // Sei coriandoli: si aprono a ventaglio dal pulsante, poi ricadono e svaniscono.
+    for (let i = 0; i < 6; i++) {
+      const punto = document.createElement("span");
+      punto.className = "coriandolo";
+      punto.setAttribute("aria-hidden", "true");
+      punto.style.left = x + "px";
+      punto.style.top = y + "px";
+      punto.style.background = i % 2 ? "var(--bosco)" : "var(--corallo)";
+      document.body.appendChild(punto);
+
+      const angolo = (-160 + i * 28 + Math.random() * 12) * Math.PI / 180; // verso l'alto
+      const distanza = 70 + Math.random() * 40;
+      const dx = Math.cos(angolo) * distanza;
+      const dy = Math.sin(angolo) * distanza;
+      punto.animate([
+        { opacity: 1, transform: "translate(0, 0) scale(.6)", easing: "cubic-bezier(.2, .7, .4, 1)" },
+        { opacity: 1, transform: `translate(${dx}px, ${dy}px) scale(1.2)`, offset: .6, easing: "ease-in" },
+        { opacity: 0, transform: `translate(${dx * 1.15}px, ${dy + 40}px) scale(.8)` }
+      ], { duration: 900, fill: "forwards" }).onfinish = () => punto.remove();
+    }
+  }
+</script>
+</body>
+</html>

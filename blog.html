@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog — Wander With Suzy</title>
+<meta name="description" content="Tutti i racconti di viaggio di Suzy: itinerari, sapori e consigli dal mondo.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,800;1,500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --crema: #FFF8F0;
+    --corallo: #FF6B6B;
+    --bosco: #2D6A4F;
+    --testo: #2b2b28;
+    --bianco: #fff;
+    --ombra: 0 10px 30px rgba(45, 106, 79, .12);
+    --serif: "Playfair Display", Georgia, serif;
+    --sans: "Lato", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --nav-h: 68px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+  body { background: var(--crema); color: var(--testo); font-family: var(--sans); line-height: 1.6; }
+  img { max-width: 100%; display: block; }
+  :focus-visible { outline: 3px solid var(--bosco); outline-offset: 3px; }
+
+  /* Navigazione */
+  nav {
+    position: fixed; inset: 0 0 auto 0; height: var(--nav-h); z-index: 2000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 clamp(16px, 5vw, 56px);
+    background: rgba(255, 248, 240, .94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(45, 106, 79, .15);
+  }
+  .logo { font-family: var(--serif); font-style: italic; font-size: 1.35rem; color: var(--bosco); text-decoration: none; white-space: nowrap; }
+  .logo span { color: var(--corallo); }
+  nav ul { display: flex; gap: clamp(14px, 3vw, 36px); list-style: none; }
+  nav ul a {
+    color: var(--bosco); text-decoration: none; font-weight: 700; font-size: .95rem; white-space: nowrap;
+    padding: 6px 0; border-bottom: 2px solid transparent; transition: border-color .2s;
+  }
+  nav ul a:hover { border-color: var(--corallo); }
+
+  .intestazione { text-align: center; padding: calc(var(--nav-h) + 56px) 20px 8px; }
+  .intestazione h1 { font-family: var(--serif); font-weight: 800; font-size: clamp(2.2rem, 7vw, 3.8rem); line-height: 1.15; color: var(--bosco); }
+  .intestazione h1 em { font-weight: 500; color: var(--corallo); }
+  .intestazione p { font-family: var(--serif); font-style: italic; font-size: clamp(1.05rem, 2.5vw, 1.3rem); }
+
+  .griglia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; max-width: 1040px; margin: 0 auto; padding: 40px 20px 48px; }
+  .post {
+    display: flex; flex-direction: column; background: var(--bianco); border-radius: 20px; overflow: hidden;
+    box-shadow: 0 3px 12px rgba(45, 106, 79, .08); scroll-margin-top: 16px;
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .post:hover, .post:focus-within { transform: scale(1.02); box-shadow: 0 22px 48px rgba(45, 106, 79, .28); }
+  .miniatura { overflow: hidden; aspect-ratio: 16 / 9; background: #e8e2da; }
+  .post img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+  .post:hover img, .post:focus-within img { transform: scale(1.05); }
+  .post-testo { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 24px; flex: 1; }
+  .post time { font-size: .85rem; color: #6b6b64; }
+  .post h2 { font-family: var(--serif); font-size: 1.35rem; line-height: 1.3; color: var(--bosco); }
+  .post p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .leggi { margin-top: auto; align-self: flex-start; color: var(--corallo); font-weight: 700; text-decoration: none; }
+  .leggi:hover { text-decoration: underline; }
+  nav ul a[aria-current="page"] { border-color: var(--corallo); }
+
+  footer {
+    display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
+    padding: 36px 20px 40px; background: var(--crema); border-top: 3px solid var(--bosco); color: var(--bosco);
+  }
+  .social { display: flex; gap: 16px; list-style: none; }
+  .social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--corallo); transition: background .2s, transform .2s; }
+  .social a:hover { background: rgba(255, 107, 107, .12); transform: translateY(-2px); }
+  .su { color: var(--bosco); font-size: .9rem; font-weight: 700; text-decoration: none; padding: 4px 0; }
+  .su:hover { text-decoration: underline; }
+
+  @media (max-width: 700px) {
+    .griglia { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px 16px 40px; }
+  }
+  @media (max-width: 560px) {
+    :root { --nav-h: 96px; }
+    nav { flex-direction: column; justify-content: center; gap: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+    .post:hover, .post:focus-within, .post:hover img, .post:focus-within img { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Navigazione principale">
+  <a class="logo" href="index.html">Wander <span>With</span> Suzy</a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="blog.html" aria-current="page">Blog</a></li>
+    <li><a href="about.html">Chi siamo</a></li>
+  </ul>
+</nav>
+
+<header class="intestazione">
+  <h1>Il <em>diario</em> di viaggio</h1>
+  <p>Storie da ogni angolo del mondo</p>
+</header>
+
+<main class="griglia">
+    <article class="post" id="post-lisbona">
+      <div class="miniatura">
+        <img src="https://picsum.photos/seed/suzy-post-lisbona/720/405" alt="" width="720" height="405">
+      </div>
+      <div class="post-testo">
+        <time datetime="2026-12-18">18 dicembre 2026</time>
+        <h2>Lisbona in tre giorni (e troppi pastéis)</h2>
+        <p>Salite, azulejos e il tram 28: il mio itinerario lento per innamorarsi della città dove tutto è iniziato.</p>
+        <a class="leggi" href="#post-lisbona" aria-label="Leggi tutto: Lisbona in tre giorni (e troppi pastéis)">Leggi tutto →</a>
+      </div>
+    </article>
+    <article class="post" id="post-hanoi">
+      <div class="miniatura">
+        <img src="https://picsum.photos/seed/suzy-post-hanoi/720/405" alt="" width="720" height="405">
+      </div>
+      <div class="post-testo">
+        <time datetime="2026-11-30">30 novembre 2026</time>
+        <h2>Hanoi a colazione: guida al pho perfetto</h2>
+        <p>Sgabelli di plastica, brodo fumante alle sette del mattino e le regole non scritte per ordinare come una del posto.</p>
+        <a class="leggi" href="#post-hanoi" aria-label="Leggi tutto: Hanoi a colazione: guida al pho perfetto">Leggi tutto →</a>
+      </div>
+    </article>
+    <article class="post" id="post-bali">
+      <div class="miniatura">
+        <img src="https://picsum.photos/seed/suzy-post-bali/720/405" alt="" width="720" height="405" loading="lazy">
+      </div>
+      <div class="post-testo">
+        <time datetime="2026-11-08">8 novembre 2026</time>
+        <h2>Bali all’alba, tra risaie e onde</h2>
+        <p>Mi sono alzata alle cinque per vedere le terrazze senza folla. Spoiler: ne è valsa la pena.</p>
+        <a class="leggi" href="#post-bali" aria-label="Leggi tutto: Bali all’alba, tra risaie e onde">Leggi tutto →</a>
+      </div>
+    </article>
+    <article class="post" id="post-tokyo">
+      <div class="miniatura">
+        <img src="https://picsum.photos/seed/suzy-post-tokyo/720/405" alt="" width="720" height="405" loading="lazy">
+      </div>
+      <div class="post-testo">
+        <time datetime="2026-10-21">21 ottobre 2026</time>
+        <h2>Tokyo oltre i fiori di ciliegio</h2>
+        <p>Vicoli silenziosi, sale giochi a mezzanotte e il ramen mangiato al bancone: il mio lato preferito del caos.</p>
+        <a class="leggi" href="#post-tokyo" aria-label="Leggi tutto: Tokyo oltre i fiori di ciliegio">Leggi tutto →</a>
+      </div>
+    </article>
+    <article class="post" id="post-bangkok">
+      <div class="miniatura">
+        <img src="https://picsum.photos/seed/suzy-post-bangkok/720/405" alt="" width="720" height="405" loading="lazy">
+      </div>
+      <div class="post-testo">
+        <time datetime="2026-09-27">27 settembre 2026</time>
+        <h2>Una notte nei mercati di Bangkok</h2>
+        <p>Pad thai saltato al momento, mango con riso glutinoso e il mio metodo per scegliere la bancarella giusta.</p>
+        <a class="leggi" href="#post-bangkok" aria-label="Leggi tutto: Una notte nei mercati di Bangkok">Leggi tutto →</a>
+      </div>
+    </article>
+    <article class="post" id="post-marrakech">
+      <div class="miniatura">
+        <img src="https://picsum.photos/seed/suzy-post-marrakech/720/405" alt="" width="720" height="405" loading="lazy">
+      </div>
+      <div class="post-testo">
+        <time datetime="2026-09-05">5 settembre 2026</time>
+        <h2>Perdersi nei souk di Marrakech</h2>
+        <p>Lanterne, spezie e contrattazioni davanti a un tè alla menta: perché smarrirsi qui è la parte migliore.</p>
+        <a class="leggi" href="#post-marrakech" aria-label="Leggi tutto: Perdersi nei souk di Marrakech">Leggi tutto →</a>
+      </div>
+    </article>
+    <article class="post" id="post-amalfi">
+      <div class="miniatura">
+        <img src="https://picsum.photos/seed/suzy-post-amalfi/720/405" alt="" width="720" height="405" loading="lazy">
+      </div>
+      <div class="post-testo">
+        <time datetime="2026-08-14">14 agosto 2026</time>
+        <h2>La Costiera Amalfitana senza fretta</h2>
+        <p>Limoneti, sentieri a picco sul mare e i borghi da raggiungere in traghetto per evitare le code.</p>
+        <a class="leggi" href="#post-amalfi" aria-label="Leggi tutto: La Costiera Amalfitana senza fretta">Leggi tutto →</a>
+      </div>
+    </article>
+    <article class="post" id="post-santorini">
+      <div class="miniatura">
+        <img src="https://picsum.photos/seed/suzy-post-santorini/720/405" alt="" width="720" height="405" loading="lazy">
+      </div>
+      <div class="post-testo">
+        <time datetime="2026-07-22">22 luglio 2026</time>
+        <h2>Santorini: dove guardare il tramonto</h2>
+        <p>Oltre la folla di Oia ci sono terrazze tranquille e cupole blu che si tingono di rosa. Ecco le mie preferite.</p>
+        <a class="leggi" href="#post-santorini" aria-label="Leggi tutto: Santorini: dove guardare il tramonto">Leggi tutto →</a>
+      </div>
+    </article>
+</main>
+
+<footer>
+  <ul class="social" aria-label="Suzy sui social">
+    <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram (si apre in una nuova scheda)">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg>
+    </a></li>
+    <li><a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube (si apre in una nuova scheda)">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zm4 3.8v6.4l5.5-3.2z"/></svg>
+    </a></li>
+    <li><a href="https://x.com/" target="_blank" rel="noopener" aria-label="Twitter/X (si apre in una nuova scheda)">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    </a></li>
+  </ul>
+  <p>© 2025 Wander With Suzy</p>
+  <a class="su" href="#top">Torna all’inizio <span aria-hidden="true">↑</span></a>
+</footer>
+
+<script src="animazioni.js"></script>
+</body>
+</html>
